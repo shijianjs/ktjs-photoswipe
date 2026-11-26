@@ -6,7 +6,7 @@ import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.row
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.style.Palette
@@ -115,7 +115,7 @@ internal class GalleryPage : DemoPage() {
         val section = SectionBlock.NAME { show() }
         texts.bind(section.heading, { it.sectionHeading })
         texts.bind(section.hint, { it.sectionHint })
-        section.body.append(row(openButton), status, galleryElement)
+        section.body.append(Row.NAME { add(openButton) }, status, galleryElement)
 
         body.append(section.root)
         galleryElement.append(*tileLinks.toTypedArray())
