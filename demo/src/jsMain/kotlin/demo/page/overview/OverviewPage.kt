@@ -1,21 +1,18 @@
 package demo.page.overview
 
-import io.github.shijianjs.ktjs.demo.page.DemoPage
 import demo.API_URL
 import demo.DOCS_URL
 import demo.SOURCE_URL
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.anchor
-import io.github.shijianjs.ktjs.demo.page.Blocks.codeText
-import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
+import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
+import io.github.shijianjs.ktjs.demo.page.ink
+import io.github.shijianjs.ktjs.demo.page.opensInNewTab
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.unaryPlus
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import web.html.HtmlTagName
 
 /**
@@ -26,45 +23,42 @@ import web.html.HtmlTagName
  */
 internal class OverviewPage : DemoPage() {
 
-    private val texts = Binder(overviewTexts)
-
     init {
-        addLink(texts.bind(anchor("", DOCS_URL, external = true), { it.docsLink }))
-        addLink(texts.bind(anchor("", API_URL, external = true), { it.apiLink }))
-        addLink(texts.bind(anchor("", SOURCE_URL, external = true), { it.sourceLink }))
+        addLink(overviewTexts.bind(HtmlTagName.a { textContent = ""; href = DOCS_URL; opensInNewTab() }) { textContent = it.docsLink })
+        addLink(overviewTexts.bind(HtmlTagName.a { textContent = ""; href = API_URL; opensInNewTab() }) { textContent = it.apiLink })
+        addLink(overviewTexts.bind(HtmlTagName.a { textContent = ""; href = SOURCE_URL; opensInNewTab() }) { textContent = it.sourceLink })
 
         val purpose = SectionBlock.NAME { show() }
-        texts.bind(purpose.heading, { it.purposeHeading })
+        overviewTexts.bind(purpose.heading) { textContent = it.purposeHeading }
         val bullets = HtmlTagName.ul {
-            List(3) { index -> texts.bind(+HtmlTagName.li()) { it.bullets.getOrNull(index).orEmpty() } }
+            List(3) { index -> overviewTexts.bind(+HtmlTagName.li()) { it.bullets.getOrNull(index).orEmpty() } }
         }
-        purpose.body.append(texts.bind(paragraph(), { it.body }), bullets)
+        purpose.body.append(overviewTexts.bind(HtmlTagName.p()) { textContent = it.body }, bullets)
 
         val coordinates = SectionBlock.NAME { show() }
-        texts.bind(coordinates.heading, { it.coordinatesHeading })
-        texts.bind(coordinates.hint, { it.coordinatesNote })
+        overviewTexts.bind(coordinates.heading) { textContent = it.coordinatesHeading }
+        overviewTexts.bind(coordinates.hint) { textContent = it.coordinatesNote }
         coordinates.body.append(
-            Row.NAME { add(codeText("implementation(\"io.github.shijianjs:ktjs-photoswipe:5.4.4-kt.1\")")) },
-            Row.NAME { add(texts.bind(anchor("", SOURCE_URL, external = true), { it.sourceLink })) },
+            Row.NAME { add(HtmlTagName.code { ink(); textContent = "implementation(\"io.github.shijianjs:ktjs-photoswipe:5.4.4-kt.1\")" }) },
+            Row.NAME { add(overviewTexts.bind(HtmlTagName.a { textContent = ""; href = SOURCE_URL; opensInNewTab() }) { textContent = it.sourceLink }) },
         )
 
         val next = SectionBlock.NAME { show() }
-        texts.bind(next.heading, { it.nextHeading })
-        next.body.append(texts.bind(paragraph(), { it.nextBody }))
+        overviewTexts.bind(next.heading) { textContent = it.nextHeading }
+        next.body.append(overviewTexts.bind(HtmlTagName.p()) { textContent = it.nextBody })
 
         body.append(purpose.root, coordinates.root, next.root)
-    }
-
-    override fun applyTranslation(lang: Lang) {
-        val current = overviewTexts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        texts.apply(lang)
+        overviewTexts {
+            val copy = it
+            setTitle(copy.title)
+            setSummary(copy.summary)
+        }
     }
 
     companion object : OverviewPageDefaultReference() {
 
         private val overviewEnglish: OverviewTexts = OverviewTexts(
+            i18nLang = Langs.EN,
             title = "Overview",
             summary = "A Kotlin/JS wrapper for PhotoSwipe 5: the options object is typed, the module " +
                 "loader is a function, and the lightbox keeps its own state.",
@@ -89,6 +83,7 @@ internal class OverviewPage : DemoPage() {
                 "status line follow the slide index.",
         )
         private val overviewChinese: OverviewTexts = OverviewTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "概览",
             summary = "PhotoSwipe 5 的 Kotlin/JS 封装：选项对象有类型、模块加载器是一个函数、灯箱自己持有状态。",
             docsLink = "使用文档",
@@ -108,9 +103,6 @@ internal class OverviewPage : DemoPage() {
             nextHeading = "建议顺序",
             nextBody = "先看概览，再看画廊：点一个方块、拖动打开后的图片，看状态行跟着索引变化。",
         )
-        private val overviewTexts: Translations<OverviewTexts> = texts(
-            Langs.EN to overviewEnglish,
-            Langs.ZH_HANS to overviewChinese,
-        )
+        private val overviewTexts: Translations<OverviewTexts> = Translations(overviewEnglish, overviewChinese)
     }
 }

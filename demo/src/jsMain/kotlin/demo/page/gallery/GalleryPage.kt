@@ -1,23 +1,21 @@
 package demo.page.gallery
 
 import io.github.shijianjs.ktjs.demo.page.DemoPage
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.Grid
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.style.Palette
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
-import io.github.shijianjs.ktjs.photoswipe.createPhotoSwipeLightbox
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.photoswipe.core.DataSource
 import io.github.shijianjs.ktjs.photoswipe.core.ElementProvider
 import io.github.shijianjs.ktjs.photoswipe.core.PhotoSwipeLightbox
 import io.github.shijianjs.ktjs.photoswipe.core.padding
 import io.github.shijianjs.ktjs.photoswipe.core.photoSwipeOptions
+import io.github.shijianjs.ktjs.photoswipe.createPhotoSwipeLightbox
 import io.github.shijianjs.ktjs.photoswipe.photoSwipeModuleLoader
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
 import io.github.shijianjs.ktjs.vaadin.button.createButton
@@ -48,14 +46,10 @@ import web.html.HtmlTagName
  */
 internal class GalleryPage : DemoPage() {
 
-    private val texts = Binder(galleryTexts)
-
     /** The strings the lightbox reads when it builds its UI; refreshed on every switch. */
-    private var current: GalleryTexts = galleryEnglish
-
     /** Each tile's label node, kept so a switch can rewrite it without touching the structure. */
     private val tileLabels: List<HTMLElement> = tiles.map { tile ->
-        HtmlTagName.span { textContent = current.tileLabels.getOrElse(tile.index) { "" } }
+        HtmlTagName.span { textContent = galleryTexts.current.tileLabels.getOrElse(tile.index) { "" } }
     }
 
     private val tileLinks: List<HTMLElement> = tiles.mapIndexed { index, tile ->
@@ -110,17 +104,32 @@ internal class GalleryPage : DemoPage() {
     }
 
     init {
-        texts.bind(openButton, { it.open })
+        galleryTexts.bind(openButton) { textContent = it.open }
 
         val section = SectionBlock.NAME { show() }
-        texts.bind(section.heading, { it.sectionHeading })
-        texts.bind(section.hint, { it.sectionHint })
+        galleryTexts.bind(section.heading) { textContent = it.sectionHeading }
+        galleryTexts.bind(section.hint) { textContent = it.sectionHint }
         section.body.append(Row.NAME { add(openButton) }, status, galleryElement)
 
         body.append(section.root)
         galleryElement.append(*tileLinks.toTypedArray())
 
         startOnceMounted()
+        galleryTexts {
+            val copy = it
+            setTitle(copy.title)
+            setSummary(copy.summary)
+            tiles.forEachIndexed { index, tile ->
+                tileLabels[index].textContent = copy.tileLabels.getOrElse(tile.index) { "" }
+            }
+            lightbox?.options?.let { options ->
+                options.closeTitle = copy.close
+                options.zoomTitle = copy.zoom
+                options.arrowPrevTitle = copy.prev
+                options.arrowNextTitle = copy.next
+            }
+            renderStatus()
+        }
     }
 
     /**
@@ -149,10 +158,10 @@ internal class GalleryPage : DemoPage() {
                 padding = padding(0.0)
                 // The lightbox module ships without the core gallery; upstream needs the loader.
                 pswpModule = photoSwipeModuleLoader()
-                closeTitle = current.close
-                zoomTitle = current.zoom
-                arrowPrevTitle = current.prev
-                arrowNextTitle = current.next
+                closeTitle = galleryTexts.current.close
+                zoomTitle = galleryTexts.current.zoom
+                arrowPrevTitle = galleryTexts.current.prev
+                arrowNextTitle = galleryTexts.current.next
             },
         )
         lightbox.on("change") { renderStatus() }
@@ -170,29 +179,13 @@ internal class GalleryPage : DemoPage() {
     private fun renderStatus() {
         val core = lightbox?.pswp ?: return
         if (!core.isOpen) return
-        status.textContent = "${current.status}: ${core.currIndex + 1} / ${core.getNumItems()}"
-    }
-
-    override fun applyTranslation(lang: Lang) {
-        current = galleryTexts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        texts.apply(lang)
-        tiles.forEachIndexed { index, tile ->
-            tileLabels[index].textContent = current.tileLabels.getOrElse(tile.index) { "" }
-        }
-        lightbox?.options?.let { options ->
-            options.closeTitle = current.close
-            options.zoomTitle = current.zoom
-            options.arrowPrevTitle = current.prev
-            options.arrowNextTitle = current.next
-        }
-        renderStatus()
+        status.textContent = "${galleryTexts.current.status}: ${core.currIndex + 1} / ${core.getNumItems()}"
     }
 
     companion object : GalleryPageDefaultReference() {
 
         private val galleryEnglish: GalleryTexts = GalleryTexts(
+            i18nLang = Langs.EN,
             title = "Gallery",
             summary = "Six generated slides in a real PhotoSwipe lightbox: the same options object a " +
                 "consumer hands over, opened from a tile or from the first slide.",
@@ -208,6 +201,7 @@ internal class GalleryPage : DemoPage() {
             tileLabels = listOf("Mint", "Sky", "Amber", "Rose", "Violet", "Slate"),
         )
         private val galleryChinese: GalleryTexts = GalleryTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "画廊",
             summary = "六张生成的幻灯片装在一个真实 PhotoSwipe 灯箱里：用的就是使用者交出去的那份选项对象，" +
                 "可以从方块点开，也可以从第一张打开。",
@@ -221,10 +215,7 @@ internal class GalleryPage : DemoPage() {
             next = "下一张",
             tileLabels = listOf("薄荷", "天蓝", "琥珀", "玫瑰", "紫罗兰", "石板"),
         )
-        private val galleryTexts: Translations<GalleryTexts> = texts(
-            Langs.EN to galleryEnglish,
-            Langs.ZH_HANS to galleryChinese,
-        )
+        private val galleryTexts: Translations<GalleryTexts> = Translations(galleryEnglish, galleryChinese)
         private val tiles = listOf(
             Tile(0, "#9ae6b4", 1200, 800),
             Tile(1, "#90cdf4", 800, 1200),
