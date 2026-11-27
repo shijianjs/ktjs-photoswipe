@@ -17,8 +17,8 @@ import io.github.shijianjs.ktjs.photoswipe.core.padding
 import io.github.shijianjs.ktjs.photoswipe.core.photoSwipeOptions
 import io.github.shijianjs.ktjs.photoswipe.createPhotoSwipeLightbox
 import io.github.shijianjs.ktjs.photoswipe.photoSwipeModuleLoader
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 import io.github.shijianjs.ktjs.vaadin.button.ButtonElement
-import io.github.shijianjs.ktjs.vaadin.button.createButton
 import web.animations.requestAnimationFrame
 import web.cssom.AlignItems
 import web.cssom.Color
@@ -98,7 +98,7 @@ internal class GalleryPage : DemoPage() {
 
     private var started = false
 
-    private val openButton: ButtonElement = createButton {
+    private val openButton: ButtonElement = VaadinTagName.button {
         setAttribute("data-action", "open")
         clickEvent.addHandler { lightbox?.loadAndOpen(0.0, null, null) }
     }
