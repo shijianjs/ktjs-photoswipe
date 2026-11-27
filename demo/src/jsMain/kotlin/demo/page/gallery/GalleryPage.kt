@@ -5,6 +5,8 @@ import io.github.shijianjs.ktjs.demo.page.Grid
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.demo.style.Palette
+import io.github.shijianjs.ktjs.demo.marker.dataActionAttr
+import io.github.shijianjs.ktjs.demo.marker.dataStatusAttr
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.i18n.Langs
@@ -30,6 +32,9 @@ import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLElement
 import web.html.HtmlTagName
+import demo.dataPswpHeightAttr
+import demo.dataPswpWidthAttr
+import demo.dataRoleAttr
 
 /**
  * A tile: colour and size of the generated slide, plus its index into [GalleryTexts.tileLabels].
@@ -55,9 +60,9 @@ internal class GalleryPage : DemoPage() {
     private val tileLinks: List<HTMLElement> = tiles.mapIndexed { index, tile ->
         HtmlTagName.a {
             href = svgDataUri(tile)
-            dataset["pswpWidth"] = "${tile.width}"
-            dataset["pswpHeight"] = "${tile.height}"
-            dataset["role"] = "tile"
+            dataPswpWidthAttr.value = tile.width
+            dataPswpHeightAttr.value = tile.height
+            dataRoleAttr.value = "tile"
             inlineStyle.apply {
                 display = Display.block
                 color = Palette.text
@@ -67,7 +72,7 @@ internal class GalleryPage : DemoPage() {
         }.also { anchor ->
             anchor.append(
                 HtmlTagName.div {
-                    dataset["role"] = "tile-body"
+                    dataRoleAttr.value = "tile-body"
                     inlineStyle.apply {
                         display = Display.flex
                         alignItems = AlignItems.center
@@ -91,7 +96,7 @@ internal class GalleryPage : DemoPage() {
 
     /** The status line, marked for the end-to-end suite: it mirrors the open slide index. */
     private val status: HTMLElement = HtmlTagName.p {
-        dataset["status"] = ""
+        dataStatusAttr.value = true
     }
 
     private var lightbox: PhotoSwipeLightbox? = null
@@ -99,7 +104,7 @@ internal class GalleryPage : DemoPage() {
     private var started = false
 
     private val openButton: ButtonElement = VaadinTagName.button {
-        dataset["action"] = "open"
+        dataActionAttr.value = "open"
         clickEvent.addHandler { lightbox?.loadAndOpen(0.0, null, null) }
     }
 
