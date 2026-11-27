@@ -55,9 +55,9 @@ internal class GalleryPage : DemoPage() {
     private val tileLinks: List<HTMLElement> = tiles.mapIndexed { index, tile ->
         HtmlTagName.a {
             href = svgDataUri(tile)
-            setAttribute("data-pswp-width", "${tile.width}")
-            setAttribute("data-pswp-height", "${tile.height}")
-            setAttribute("data-role", "tile")
+            dataset["pswpWidth"] = "${tile.width}"
+            dataset["pswpHeight"] = "${tile.height}"
+            dataset["role"] = "tile"
             inlineStyle.apply {
                 display = Display.block
                 color = Palette.text
@@ -67,7 +67,7 @@ internal class GalleryPage : DemoPage() {
         }.also { anchor ->
             anchor.append(
                 HtmlTagName.div {
-                    setAttribute("data-role", "tile-body")
+                    dataset["role"] = "tile-body"
                     inlineStyle.apply {
                         display = Display.flex
                         alignItems = AlignItems.center
@@ -91,7 +91,7 @@ internal class GalleryPage : DemoPage() {
 
     /** The status line, marked for the end-to-end suite: it mirrors the open slide index. */
     private val status: HTMLElement = HtmlTagName.p {
-        setAttribute("data-status", "")
+        dataset["status"] = ""
     }
 
     private var lightbox: PhotoSwipeLightbox? = null
@@ -99,7 +99,7 @@ internal class GalleryPage : DemoPage() {
     private var started = false
 
     private val openButton: ButtonElement = VaadinTagName.button {
-        setAttribute("data-action", "open")
+        dataset["action"] = "open"
         clickEvent.addHandler { lightbox?.loadAndOpen(0.0, null, null) }
     }
 
