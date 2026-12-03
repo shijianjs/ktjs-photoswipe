@@ -552,7 +552,7 @@ klibs.io 从 Maven Central 与 GitHub 自动抓取，无需提交元数据文件
   `<ktjs-demo-layout id="demo">`，`demo/Main.kt` 定义标签并挂上 `LayoutConfig`；菜单在 `demo/SiteMenu.kt`
   （`Group` + `Entry`），外壳文案在 `demo/SiteTexts.kt`，页面在 `demo/page/<分组>/`，每页一个
   `Translations` + `Binder`：切语言只重写文本，不重建节点。
-- **demo 的 JS 编译目标必须是 ES2015**（`compilerOptions { target = "es2015" }`）：外壳是自定义元素，ES5 下
+- **demo 的 JS 编译目标必须是 ES2020**（`compilerOptions { target = "es2020" }`）：外壳是自定义元素，ES5 下
   Kotlin 生成 `function X() { HTMLElement.call(this) }`，DOM 构造函数只能 `new`，标签永远不升级、页面白屏。
 - **`index.html` 要同时挂 `photoswipe.css` 与 `lumo.css`**：灯箱的界面是 PhotoSwipe 自己画的，只给 Lumo
   会让它退化成没有背景与箭头的白板；`photoswipe.css` 由 `photoSwipeStyles` 任务从 npm 工作区拷进 resources。
