@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" role="img" aria-label="ktjs-photoswipe logo">
+  <title>ktjs-photoswipe logo</title>
+  <defs>
+    <linearGradient id="rearTriangle" x1="88" y1="188" x2="588" y2="780" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00e9f5"/>
+      <stop offset=".25" stop-color="#008cff"/>
+      <stop offset=".55" stop-color="#0826ec"/>
+      <stop offset=".82" stop-color="#00c9f6"/>
+      <stop offset="1" stop-color="#0072ff"/>
+    </linearGradient>
+    <linearGradient id="lowerTriangle" x1="228" y1="560" x2="456" y2="912" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0034ef"/>
+      <stop offset=".48" stop-color="#00bfff"/>
+      <stop offset="1" stop-color="#00e9f4"/>
+    </linearGradient>
+    <linearGradient id="diagonal" x1="100" y1="584" x2="584" y2="188" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c300ff"/>
+      <stop offset=".26" stop-color="#ed37f8"/>
+      <stop offset=".53" stop-color="#ff8acb"/>
+      <stop offset=".76" stop-color="#ffb52b"/>
+      <stop offset="1" stop-color="#ffdf00"/>
+    </linearGradient>
+    <linearGradient id="frame" x1="512" y1="260" x2="848" y2="864" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#e8eaff"/>
+      <stop offset=".44" stop-color="#c8d7ff"/>
+      <stop offset=".72" stop-color="#f4f8ff"/>
+      <stop offset="1" stop-color="#a5b9f8"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="696" y1="416" x2="648" y2="740" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0099f7"/>
+      <stop offset=".48" stop-color="#5cd9ff"/>
+      <stop offset="1" stop-color="#d0f1ff"/>
+    </linearGradient>
+    <linearGradient id="mountains" x1="596" y1="604" x2="688" y2="808" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3c56ff"/>
+      <stop offset="1" stop-color="#0038e8"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="724" y1="492" x2="808" y2="580" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff56b"/>
+      <stop offset="1" stop-color="#ffba3a"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="828" y1="332" x2="944" y2="492" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3c70b5"/>
+      <stop offset=".4" stop-color="#153b7c"/>
+      <stop offset="1" stop-color="#071e5a"/>
+    </linearGradient>
+    <linearGradient id="button" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#3a5d9f"/>
+      <stop offset="1" stop-color="#0c235f"/>
+    </linearGradient>
+    <linearGradient id="pointer" x1="828" y1="772" x2="912" y2="924" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#d8e3ff"/>
+    </linearGradient>
+  </defs>
+
+
+
+  <g id="rear-triangle">
+    <path d="M56 544V264C56 168 124 100 216 92 296 80 356 104 368 160 376 196 372 232 372 272V368L664 764C728 856 668 924 592 924H156C76 924 32 872 32 796V620C32 584 40 560 56 544Z" fill="url(#rearTriangle)" stroke="#0755e5" stroke-linejoin="round" stroke-width="12"/>
+    <path d="M68 528V264C68 176 132 112 216 104 296 92 352 112 356 176" fill="none" stroke="#b5ffff" stroke-linecap="round" stroke-width="8"/>
+    <path d="M108 732 188 696 336 832H156C108 832 88 804 88 772Z" fill="#2115e7" stroke="#2b19ff" stroke-width="8"/>
+    <path d="M176 696 364 888C388 912 408 916 444 916H588C660 916 692 864 652 804L356 408Z" fill="url(#lowerTriangle)" stroke="#0333f8" stroke-linejoin="round" stroke-width="10"/>
+    <path d="M184 708 372 896C392 916 416 920 444 920H584" fill="none" stroke="#a6ffff" opacity=".8" stroke-width="6"/>
+  </g>
+
+  <g id="photo-frame">
+    <path d="M540 256 820 224C844 220 860 232 864 256L948 748C952 776 940 796 912 800L584 832C560 836 540 824 532 800L436 332C428 300 444 280 472 276Z" fill="url(#frame)" stroke="#6579d9" stroke-linejoin="round" stroke-width="6"/>
+    <path d="M484 296 824 260C828 260 832 264 832 272L920 744C924 760 920 768 908 768L576 804C564 804 556 800 552 784L460 332C456 312 464 300 484 296Z" fill="#8e8cf0"/>
+    <path d="M492 308 824 272 844 340 512 376Z" fill="#b4a5ff"/>
+    <path d="M512 364 840 324 864 392 532 436Z" fill="#e5e4ff"/>
+    <path d="M592 348 704 308 744 312 808 380 620 404Z" fill="#8b7bfb"/>
+    <path d="M452 364 920 412C952 416 968 440 964 472L916 776C912 808 892 824 860 820L460 760C432 756 416 740 420 712L460 400C464 380 472 368 492 368Z" fill="url(#frame)" stroke="#5a77d6" stroke-width="7"/>
+    <path d="M504 392 920 436C936 436 944 448 940 468L896 768C892 788 884 796 864 792L468 736C448 732 444 724 448 704L492 408C492 396 496 392 504 392Z" fill="#fff" opacity=".85"/>
+    <path d="M532 404 920 448 872 768 464 712Z" fill="url(#sky)" stroke="#9cb6f4" stroke-width="5"/>
+    <path d="M504 604C504 572 516 548 540 548 548 548 552 552 560 556 564 516 584 492 612 492 640 492 660 516 660 548 680 544 696 556 708 576 736 568 756 584 764 604 792 596 816 604 828 628 852 616 880 632 888 656L876 764 472 708Z" fill="#f0faff" opacity=".92"/>
+    <path d="M764 484C792 484 816 508 816 536 816 564 796 588 768 588 740 588 720 564 720 536 720 508 740 484 764 484Z" fill="url(#sun)"/>
+  </g>
+
+  <g id="photo-landscape">
+    <path d="M464 676 632 568C652 556 668 552 684 568L804 724 864 660 876 768 464 712Z" fill="#2b4ff5"/>
+    <path d="M476 692 648 576C660 568 668 564 676 572L788 724 864 660 876 768 464 712Z" fill="url(#mountains)"/>
+    <path d="M520 716 680 596 788 724 864 660 876 768Z" fill="#0057e9" opacity=".65"/>
+    <path d="M796 724 864 660 876 768 828 764Z" fill="#0088f0"/>
+    <path d="M464 712 876 768" fill="none" stroke="#163bd9" stroke-width="8"/>
+  </g>
+
+  <g id="diagonal-pencil">
+    <path d="M52 540 484 116C508 92 528 88 560 88H660C704 88 732 120 720 156 716 168 708 180 696 192L120 724C100 744 92 764 96 788 100 820 124 840 156 844H128C68 844 20 792 20 728V616C20 584 32 560 52 540Z" fill="#8b0df1" stroke="#0750e9" stroke-linejoin="round" stroke-width="8"/>
+    <path d="M52 540 484 116C508 92 528 88 560 88H660C700 88 724 116 716 148 712 164 700 176 684 192L116 720C92 744 84 772 92 800 96 816 108 828 124 836 68 828 24 784 24 720V616C24 584 32 560 52 540Z" fill="url(#diagonal)"/>
+    <path d="M56 544 488 120C512 96 532 96 564 96H660C692 96 708 112 712 132" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="8"/>
+    <path d="M52 560C40 576 36 596 36 620V720C36 760 48 792 76 816 32 792 28 752 28 716V616C28 592 36 572 52 560Z" fill="#fff" opacity=".95"/>
+    <path d="M112 724C88 748 80 772 88 796 96 824 116 836 140 840" fill="none" stroke="#ff8cf8" stroke-width="6"/>
+  </g>
+
+  <g id="photo-control-buttons">
+    <path d="M444 524C476 524 504 548 504 580 504 612 480 636 448 636 416 636 392 612 392 580 392 548 416 524 444 524Z" fill="url(#button)" stroke="#d5edff" stroke-width="5"/>
+    <path d="M460 552 432 576 456 600" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"/>
+    <path d="M896 316C944 316 984 356 984 404 984 456 944 500 892 500 840 500 800 460 800 408 800 356 844 316 896 316Z" fill="url(#badge)" stroke="#d3e9ff" stroke-width="6"/>
+    <path d="M816 388C824 348 856 328 892 328 920 328 944 340 960 360" fill="none" stroke="#7e9cc9" opacity=".8" stroke-width="5"/>
+    <path d="M852 388V364H876M912 364H932V388M932 428V448H908M876 448H852V424" fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="11"/>
+    <path d="M940 568C972 568 996 592 996 624 996 652 972 676 940 676 908 676 884 652 884 624 884 592 908 568 940 568Z" fill="url(#button)" stroke="#d5edff" stroke-width="5"/>
+    <path d="M936 596 960 620 932 644" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="12"/>
+  </g>
+
+  <g id="click-indicator">
+    <path d="M804 736 812 696C812 688 820 684 828 688 836 688 836 696 836 704L832 740C832 748 824 752 816 748Z" fill="#ffd62b" stroke="#a17b16" stroke-width="5"/>
+    <path d="M756 720C760 716 768 716 772 720L792 740C796 744 796 752 792 756 788 760 780 760 776 756L752 736C748 732 748 724 756 720Z" fill="#ffe039" stroke="#a17b16" stroke-width="5"/>
+    <path d="M744 780H768C776 780 780 784 780 792 780 800 776 804 768 804H744C736 804 732 800 732 792 732 784 736 780 744 780Z" fill="#ffd82b" stroke="#b08b20" stroke-width="5"/>
+    <path d="M820 696 816 732M756 724 780 748" fill="none" stroke="#fff48d" stroke-linecap="round" stroke-width="5"/>
+  </g>
+
+  <g id="pointer-shadow">
+    <path d="M808 772 940 832C952 836 952 848 940 856L904 872 936 908C948 924 936 944 920 940 912 940 904 932 900 928L868 892 848 916C840 928 828 924 824 912L796 788C792 776 800 768 808 772Z" fill="#aeb9e0" opacity=".3" transform="translate(0 8)"/>
+  </g>
+  <g id="pointer">
+    <path d="M808 764 940 820C948 824 948 836 940 840L896 856 932 896C944 908 940 920 932 928 924 936 912 932 904 924L864 884 844 904C836 912 824 912 824 900L796 780C792 768 800 760 808 764Z" fill="url(#pointer)" stroke="#0b1d8b" stroke-linejoin="round" stroke-width="14"/>
+    <path d="M812 780 836 888 864 860 912 916" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"/>
+  </g>
+</svg>

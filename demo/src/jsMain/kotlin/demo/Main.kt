@@ -38,7 +38,7 @@ fun main() {
             apiUrl = SiteMenu.API_URL,
             sourceUrl = SiteMenu.SOURCE_URL,
             // The same file the documentation and the README show.
-            logoSrc = "img/ktjs-photoswipe-logo.png",
+            logoSrc = "img/ktjs-photoswipe-logo.svg",
         ),
     )
 }
