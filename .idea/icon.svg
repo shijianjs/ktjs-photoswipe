@@ -1,5 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" version="1.1" id="svg65" xmlns:svg="http://www.w3.org/2000/svg" role="img" aria-label="ktjs-photoswipe logo">
-  <title>ktjs-photoswipe logo</title>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="1024"
+   height="1024"
+   viewBox="0 0 1024 1024"
+   version="1.1"
+   id="svg65"
+   sodipodi:docname="ktjs-photoswipe-logo.png_00001_-20261209-145930.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview65"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="0.7890625"
+     inkscape:cx="511.36634"
+     inkscape:cy="512"
+     inkscape:window-width="1920"
+     inkscape:window-height="1010"
+     inkscape:window-x="1913"
+     inkscape:window-y="-6"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg65" />
   <defs
      id="defs34">
     <linearGradient
@@ -258,7 +288,8 @@
     <path
        fill="url(#ribbonTail)"
        d="M 167,687 360.61386,877.61386 211,851 c -33.47451,-5.95457 -60,-8 -84,-21 -17,-9 -24,-29 -23,-55 1,-23 18,-40 36,-56 z"
-       id="path36" />
+       id="path36"
+       sodipodi:nodetypes="ccscccc" />
   </g>
   <g
      id="rear-picture-frame">
