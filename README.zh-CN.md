@@ -1,5 +1,7 @@
 # ktjs-photoswipe
 
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-photoswipe-logo.svg" width="120" alt="ktjs-photoswipe"></p>
+
 PhotoSwipe 5 的 Kotlin/JS 绑定 —— 图片画廊与灯箱
 
 封装覆盖 `photoswipe` 5 整包：绑定缩略图点击的灯箱层、它打开的核心画廊、共用的事件与过滤器层、完整的带类型选项，以及数据类型（`SlideData`、`DataSource`、`ElementProvider`）。上游两个子路径都只有 default 导出，因此都绑定成 external object；又因为灯箱本身不含核心，`photoSwipeModuleLoader()` 负责提供上游要求的 `pswpModule`。
