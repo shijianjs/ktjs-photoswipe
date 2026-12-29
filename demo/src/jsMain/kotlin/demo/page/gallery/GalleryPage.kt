@@ -27,6 +27,11 @@ import web.cssom.Color
 import web.cssom.Display
 import web.cssom.JustifyContent
 import web.cssom.None
+import web.cssom.block
+import web.cssom.center
+import web.cssom.constants.none
+import web.cssom.flex
+import web.cssom.none
 import web.cssom.px
 import web.dom.clickEvent
 import web.events.addHandler
@@ -67,7 +72,7 @@ internal class GalleryPage : DemoPage() {
                 display = Display.block
                 color = Palette.text
                 // A tile is a link only because PhotoSwipe reads its children's `href`s.
-                textDecoration = None.none
+                textDecoration = none
             }
         }.also { anchor ->
             anchor.append(
