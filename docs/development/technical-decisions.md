@@ -108,5 +108,5 @@ local build resolves. Adding `photoswipe` required `gradlew --stop` followed by
 ## 14. Localised documentation lives directly under `current/`
 
 Docusaurus resolves a translated doc by its **doc id**, so
-`i18n/zh-Hans/docusaurus-plugin-content-docs/current/guide/api-overview.md` is the only correct
-location for `guide/api-overview`; an extra `docs/` segment silently falls back to the English page.
+`i18n/zh-Hans/docusaurus-plugin-content-docs/current/user-guide/api-overview.md` is the only correct
+location for `user-guide/api-overview`; an extra `docs/` segment silently falls back to the English page.

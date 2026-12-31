@@ -17,7 +17,7 @@ wrapper 与文档是 MIT，见仓库根目录的 `LICENSE`。
 > Copyright (c) 2014-2022 Dmitry Semenov
 
 本仓库同样是 MIT 许可，因此 wrapper 与被封装的包许可条款一致。请保留上游版权声明：它已出现在
-模块 README 与 [LICENSE](https://github.com/shijianjs/ktjs-photoswipe/blob/master/LICENSE) 中。
+模块 README 与 [LICENSE](https://github.com/shijianjs/ktjs-photoswipe/blob/main/LICENSE) 中。
 
 npm 依赖按上游发布的 `photoswipe` 原样声明；本仓库不重新打包，也不改变其许可。
 
