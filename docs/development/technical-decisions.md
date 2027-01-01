@@ -90,10 +90,12 @@ those assertions instead of compiling quietly.
 
 ## 11. The demo uses local copies of the official PhotoSwipe demo photos
 
-`demo/src/jsMain/resources/gallery/` holds the thumbnails (`img-200.jpg`) and 1000px variants
-(`img-1000.jpg`) of photos 2, 7, 3, 5, 6 from `https://photoswipe.com/getting-started/`. Keeping them
-local means the demo shows real photography, `data-pswp-width` / `data-pswp-height` match the actual
-image dimensions, and the Playwright suite never depends on a CDN.
+`demo/src/jsMain/resources/gallery/` holds the 400px thumbnails (`img-400.jpg`) and 1000px full-size
+variants (`img-1000.jpg`) of photos 2, 7, 3, 5, 6 from `https://photoswipe.com/getting-started/`.
+The 5-column tiles are ~300–370px wide, so upstream's 200px thumbnail would be upscaled and blurry;
+the 400px variant covers 1x and the already-downloaded 1000px variant is offered as `2x` `srcset`.
+Keeping them local means the demo shows real photography, `data-pswp-width` / `data-pswp-height`
+match the actual image dimensions, and the Playwright suite never depends on a CDN.
 
 ## 12. Styles come from the npm package, not from a CDN
 

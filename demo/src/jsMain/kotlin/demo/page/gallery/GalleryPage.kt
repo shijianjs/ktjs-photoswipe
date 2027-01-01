@@ -84,6 +84,7 @@ internal class GalleryPage : DemoPage() {
                     body.append(
                         HtmlTagName.img {
                             src = tile.thumbSrc
+                            srcset = "${tile.thumbSrc} 1x, ${tile.largeSrc} 2x"
                             alt = galleryTexts.current.tileLabels.getOrElse(tile.index) { "" }
                             width = tile.thumbWidth
                             height = tile.thumbHeight
@@ -242,11 +243,11 @@ internal class GalleryPage : DemoPage() {
 
         /** Photos 2, 7, 3, 5, 6 of `https://photoswipe.com/getting-started/`, at their 1000px variant. */
         private val tiles = listOf(
-            Tile(0, 2, 668, 1000, 134, 200),
-            Tile(1, 7, 750, 1000, 150, 200),
-            Tile(2, 3, 1000, 667, 200, 133),
-            Tile(3, 5, 1000, 667, 200, 133),
-            Tile(4, 6, 1000, 667, 200, 133),
+            Tile(0, 2, 668, 1000, 267, 400),
+            Tile(1, 7, 750, 1000, 300, 400),
+            Tile(2, 3, 1000, 667, 400, 267),
+            Tile(3, 5, 1000, 667, 400, 267),
+            Tile(4, 6, 1000, 667, 400, 267),
         )
     }
 }

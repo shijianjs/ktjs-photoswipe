@@ -47,8 +47,12 @@ class DemoPageTest {
             images.first().getAttribute("src")!!.endsWith("gallery/photo-2-thumb.jpg"),
             "the thumbnails come from the official PhotoSwipe demo images",
         )
-        val loaded = images.evaluateAll("imgs => imgs.every(img => img.complete && img.naturalWidth > 0)") as Boolean
-        assertTrue(loaded, "every thumbnail image loads")
+        assertTrue(
+            images.first().getAttribute("srcset")!!.contains("gallery/photo-2-large.jpg 2x"),
+            "a 2x source is offered for high-DPI tiles",
+        )
+        val loaded = images.evaluateAll("imgs => imgs.every(img => img.complete && img.naturalWidth >= 267)") as Boolean
+        assertTrue(loaded, "every thumbnail loads at 400px resolution")
     }
 
     @RetryingTest(maxAttempts = 2)
