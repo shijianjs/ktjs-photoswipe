@@ -1,5 +1,6 @@
 package io.github.shijianjs.ktjs.photoswipe.core
 
+import io.github.shijianjs.ktjs.photoswipe.slide.Content
 import kotlin.js.JsAny
 
 /**
@@ -18,6 +19,12 @@ external interface PhotoSwipeBase {
     /** Normalised item data of the slide at [index]. */
     fun getItemData(index: Double): SlideData
 
+    /** Creates a [Content] object from [slideData] without opening the gallery. */
+    fun createContentFromData(slideData: SlideData, index: Double): Content
+
+    /** Loads [itemData] lazily by index. */
+    fun lazyLoadData(itemData: SlideData, index: Double): Content
+
     /** Registers [listener] for the event named [name]. */
     fun on(name: String, listener: (JsAny) -> Unit)
 
@@ -27,6 +34,12 @@ external interface PhotoSwipeBase {
     /** Registers [fn] as a filter for [name]. */
     fun addFilter(name: String, fn: (JsAny) -> JsAny, priority: Double?)
 
+    /** Removes a filter registered with [addFilter]. */
+    fun removeFilter(name: String, fn: (JsAny) -> JsAny)
+
     /** Runs the filters of [name] over [args] and returns the first argument. */
     fun applyFilters(name: String, vararg args: JsAny): JsAny
+
+    /** Dispatches the event named [name] with optional [details]. */
+    fun dispatch(name: String, details: JsAny?): PhotoSwipeEvent
 }

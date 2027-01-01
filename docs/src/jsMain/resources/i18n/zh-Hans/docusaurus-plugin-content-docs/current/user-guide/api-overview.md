@@ -11,7 +11,14 @@ title: API 概览
 | --- | --- |
 | `io.github.shijianjs.ktjs.photoswipe` | `PhotoSwipeModule`、`PhotoSwipeLightboxModule`、`createPhotoSwipe`、`createPhotoSwipeLightbox`、`photoSwipeModuleLoader`、`PHOTOSWIPE_STYLESHEET` |
 | `…photoswipe.core` | `PhotoSwipeLightbox`、`PhotoSwipeCore`、`PhotoSwipeBase`、`PhotoSwipeOptions`、`photoSwipeOptions` |
-| `…photoswipe.core` | `SlideData`、`slideData`、`DataSource`、`ElementProvider`、`ActionType`、`ActionTypes`、`ActionFn`、`Point`、`Padding`、`Bounds`、`point`、`padding` |
+| `…photoswipe.core` | `SlideData`、`slideData`、`DataSource`、`ElementProvider`、`ActionType`、`ActionTypes`、`ActionFn`、`Point`、`Padding`、`Bounds`、`InnerRect`、`point`、`padding`、`bounds`、`innerRect` |
+| `…photoswipe.core` | `PhotoSwipeEventKeys`、`PhotoSwipeEvent`、`PhotoSwipeFilters` 与 `Unions.kt` 中的联合类型工厂 |
+| `…photoswipe.ui` | `UIElementData`、`uiElementData`、`UIElementMarkup`、`UIElementAppendTos`、`DefaultUIElements`、`UI`、`UIElement` |
+| `…photoswipe.slide` | `Slide`、`Content`、`LoadState`、`ZoomLevel`、`PanBounds`、`Placeholder`、`ContentLoader` |
+| `…photoswipe.mainScroll` | `MainScroll`、`ItemHolder`、`itemHolder` |
+| `…photoswipe.gestures` | `Gestures`、`DragHandler`、`ZoomHandler`、`TapHandler` |
+| `…photoswipe.keyboard` / `scrollWheel` / `opener` | `Keyboard`、`ScrollWheel`、`Opener` |
+| `…photoswipe.util` | `Animations`、`CSSAnimation`、`SpringAnimation`、`cssAnimationProps`、`springAnimationProps` |
 
 ```mermaid
 flowchart LR
@@ -35,15 +42,30 @@ flowchart LR
 - 选项用 `unsafeJso` 构造器：未设置的字段保持缺失 —— 这很重要，因为上游对 `dataSource`、`padding`
   区分「缺失」与显式 `null`。
 
-## 有意放宽的类型
+## 类型化事件与过滤器
+
+`on(PhotoSwipeEventKeys.Change) { ... }` 与 `addFilter(PhotoSwipeFilters.itemData) { data, index -> ... }`
+在编译期检查负载与回调签名；`PhotoSwipeLightbox` 和 `PhotoSwipeCore` 均可用。返回值分别提供
+`unsubscribe()` 和 `removeFilter(handle)`，移除的是最初注册的那个函数：
+
+```kotlin
+lightbox.on(PhotoSwipeEventKeys.UiElementCreate) { event ->
+    println(event.data.name)
+}.unsubscribe()
+
+val handle = lightbox.addFilter(PhotoSwipeFilters.numItems) { count, _ -> count * 2 }
+lightbox.removeFilter(handle)
+```
+
+自定义 UI 元素时监听核心画廊的 `PhotoSwipeEventKeys.UiRegister`，再调用
+`pswp.ui?.registerElement(uiElementData { name = "myButton"; onClick = UIElementClickMethods.close })`。
+
+## 仍然放宽的类型
 
 | 成员 | Kotlin 类型 | 原因 |
 | --- | --- | --- |
-| `hideAnimationDuration` / `showAnimationDuration` / `zoomAnimationDuration` | `JsAny?` | 上游是 `number \| false` |
-| `imageClickAction` / `bgClickAction` / `tapAction` / `doubleTapAction` | `JsAny?` | 上游是 `ActionType \| ActionFn \| false` |
-| `initialZoomLevel` / `secondaryZoomLevel` / `maxZoomLevel` | `JsAny?` | 上游是 `number \| "fit" \| "fill" \| function` |
-| `thumbSelector` | `JsAny?` | 上游是 `string \| false` |
-| `pswpModule` | `JsAny?` | 上游接受类、模块对象、promise 或 loader |
-| 事件监听（`on(name, listener)`） | `(JsAny) -> Unit` | 每个事件携带的增强负载不同 |
+| `preload` | `Array<Double>?` | 上游是元组 `[number, number]`，运行时就是普通数组 |
+| `on(name, listener)` / `applyFilters(name, vararg args)` | `(JsAny) -> Unit` / `vararg JsAny` | 未带键名的入口；优先用上面的类型化重载 |
+| `SlideData.content`、`SlideData.extra`、`Content.extra` | `JsAny` | 上游是 `Record<string, any>`（视频等自定义内容） |
 
 每一条都记在 `docs/development/technical-decisions.md`。

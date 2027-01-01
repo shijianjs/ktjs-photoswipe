@@ -25,6 +25,7 @@ kotlin {
             // ES2020 is the first target whose output can express a real class, which custom
             // elements need. Kotlin 2.5 accepts es5/ES2020/es2020; es2020 is the newest.
             target = "es2020"
+            optIn.add("kotlin.js.ExperimentalWasmJsInterop")
         }
 
         // The wrapped package is a custom element: it needs a DOM, so the tests run in Chromium

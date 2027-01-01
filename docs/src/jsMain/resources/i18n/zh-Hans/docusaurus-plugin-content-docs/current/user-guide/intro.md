@@ -17,7 +17,7 @@ title: 简介
 | --- | --- | --- |
 | `ktjs-photoswipe` | `io.github.shijianjs:ktjs-photoswipe` | `photoswipe` 5.4.4（两个入口：`photoswipe` 与 `photoswipe/lightbox`） |
 
-包有两个子路径入口，都只有 `default` 导出；它们落在同一个 Kotlin 包（`io.github.shijianjs.ktjs.photoswipe`）及其 `core` 子包。
+包有两个子路径入口，都只有 `default` 导出；它们落在同一个 Kotlin 包（`io.github.shijianjs.ktjs.photoswipe`）以及按上游目录划分的子包（`core`、`ui`、`slide`、`mainScroll`、`gestures`、`keyboard`、`scrollWheel`、`opener`、`util`）。
 
 ```mermaid
 flowchart TB
@@ -32,7 +32,7 @@ flowchart TB
   G --> K
 ```
 
-页面通常只持有 `PhotoSwipeLightbox`：它接管缩略图、读取尺寸，点击时再打开核心画廊 —— 演示页的那六个方块就是这么挂的。
+页面通常只持有 `PhotoSwipeLightbox`：它接管缩略图、读取尺寸，点击时再打开核心画廊 —— 演示页的那五张官方示例照片就是这么挂的。
 
 ## 许可证
 

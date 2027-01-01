@@ -37,9 +37,18 @@ class DemoPageTest {
         openPage(page)
         goTo(page, "gallery")
 
-        assertEquals(6, page.locator("[data-role='tile']").count(), "six thumbnails")
+        assertEquals(5, page.locator("[data-role='tile']").count(), "five official demo photos")
         assertTrue(page.locator("[data-role='tile-body']").first().isVisible(), "a tile is visible")
-        assertEquals(6, page.locator("[data-role='tile-body'] span").count(), "one label per tile")
+        assertEquals(5, page.locator("[data-role='tile-body'] span").count(), "one label per tile")
+
+        val images = page.locator("[data-role='tile-body'] img")
+        assertEquals(5, images.count(), "one thumbnail image per tile")
+        assertTrue(
+            images.first().getAttribute("src")!!.endsWith("gallery/photo-2-thumb.jpg"),
+            "the thumbnails come from the official PhotoSwipe demo images",
+        )
+        val loaded = images.evaluateAll("imgs => imgs.every(img => img.complete && img.naturalWidth > 0)") as Boolean
+        assertTrue(loaded, "every thumbnail image loads")
     }
 
     @RetryingTest(maxAttempts = 2)
@@ -53,7 +62,7 @@ class DemoPageTest {
         assertTrue(page.locator(".pswp").count() > 0, "the lightbox element exists")
 
         val status = page.locator("[data-status]").textContent()
-        assertTrue(status.contains("1 / 6"), "status shows the current slide: $status")
+        assertTrue(status.contains("1 / 5"), "status shows the current slide: $status")
 
         page.keyboard().press("Escape")
     }
@@ -67,7 +76,7 @@ class DemoPageTest {
         page.waitForSelector(".pswp", Page.WaitForSelectorOptions().setTimeout(15_000.0))
 
         val status = page.locator("[data-status]").textContent()
-        assertTrue(status.contains("1 / 6"), "opening from the button lands on slide 1: $status")
+        assertTrue(status.contains("1 / 5"), "opening from the button lands on slide 1: $status")
 
         page.keyboard().press("Escape")
     }
@@ -84,7 +93,7 @@ class DemoPageTest {
         assertEquals("画廊", page.locator("vaadin-side-nav-item[data-route='gallery']").textContent())
         assertEquals("从第一张打开", page.locator("[data-action='open']").textContent())
         assertTrue(
-            page.locator("[data-role='tile-body'] span").first().textContent().contains("薄荷"),
+            page.locator("[data-role='tile-body'] span").first().textContent().contains("雪山峰顶"),
             "tile labels follow the language",
         )
 

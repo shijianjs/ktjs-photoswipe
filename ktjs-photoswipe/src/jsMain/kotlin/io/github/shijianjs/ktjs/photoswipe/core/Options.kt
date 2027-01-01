@@ -1,8 +1,11 @@
 package io.github.shijianjs.ktjs.photoswipe.core
 
+import io.github.shijianjs.ktjs.photoswipe.slide.ZoomLevel
 import js.objects.unsafeJso
 import kotlin.js.JsAny
+import kotlin.js.Promise
 import web.html.HTMLElement
+import web.mouse.MouseEvent
 
 /**
  * Options of the core gallery and the lightbox, upstream `PreparedPhotoSwipeOptions`.
@@ -42,14 +45,14 @@ external interface PhotoSwipeOptions {
     /** A function returning the padding, overrides [padding]. */
     var paddingFn: ((Point, SlideData, Double) -> Padding)?
 
-    /** Hide-transition duration in ms, or `false` to disable it. */
-    var hideAnimationDuration: JsAny?
+    /** Hide-transition duration in ms, or [AnimationDurations.disabled]. */
+    var hideAnimationDuration: AnimationDuration?
 
-    /** Show-transition duration in ms, or `false` to disable it. */
-    var showAnimationDuration: JsAny?
+    /** Show-transition duration in ms, or [AnimationDurations.disabled]. */
+    var showAnimationDuration: AnimationDuration?
 
-    /** Zoom-transition duration in ms, or `false` to disable it. */
-    var zoomAnimationDuration: JsAny?
+    /** Zoom-transition duration in ms, or [AnimationDurations.disabled]. */
+    var zoomAnimationDuration: AnimationDuration?
 
     /** CSS easing of the transitions. */
     var easing: String?
@@ -69,17 +72,17 @@ external interface PhotoSwipeOptions {
     /** Whether clicking a non-zoomable image closes it. */
     var clickToCloseNonZoomable: Boolean?
 
-    /** Action on an image click: an [ActionType], a custom [ActionFn] or `false`. */
-    var imageClickAction: JsAny?
+    /** Action on an image click: an [ActionType], a custom [ActionFn] or [ClickActions.disabled]. */
+    var imageClickAction: ClickAction?
 
     /** Action on a backdrop click. */
-    var bgClickAction: JsAny?
+    var bgClickAction: ClickAction?
 
     /** Action on a tap. */
-    var tapAction: JsAny?
+    var tapAction: ClickAction?
 
     /** Action on a double tap. */
-    var doubleTapAction: JsAny?
+    var doubleTapAction: ClickAction?
 
     /** Delay before the loading indicator appears, in ms. */
     var preloaderDelay: Double?
@@ -123,8 +126,8 @@ external interface PhotoSwipeOptions {
     /** Index of the slide shown first. */
     var index: Double?
 
-    /** A function returning the index of the clicked thumbnail. */
-    var getClickedIndexFn: ((JsAny) -> Double)?
+    /** A function returning the index of the clicked thumbnail, upstream `(e: MouseEvent) => number`. */
+    var getClickedIndexFn: ((MouseEvent) -> Double)?
 
     /** Whether the previous arrow is shown. */
     var arrowPrev: Boolean?
@@ -159,14 +162,14 @@ external interface PhotoSwipeOptions {
     /** Title of the counter. */
     var counterTitle: String?
 
-    /** Initial zoom level, a number, `"fit"` or `"fill"`. */
-    var initialZoomLevel: JsAny?
+    /** Initial zoom level, a number, `"fit"`, `"fill"` or a function of [ZoomLevel]. */
+    var initialZoomLevel: ZoomLevelOption?
 
     /** Zoom level of a second tap. */
-    var secondaryZoomLevel: JsAny?
+    var secondaryZoomLevel: ZoomLevelOption?
 
     /** Maximum zoom level. */
-    var maxZoomLevel: JsAny?
+    var maxZoomLevel: ZoomLevelOption?
 
     /** Whether dragging pans the image with the mouse. */
     var mouseMovePan: Boolean?
@@ -177,11 +180,11 @@ external interface PhotoSwipeOptions {
     /** Whether the backdrop fades instead of the image zooming. */
     var showHideOpacity: Boolean?
 
-    /** Module or promise of the core PhotoSwipe the lightbox loads. */
-    var pswpModule: JsAny?
+    /** Module, promise or loader of the core PhotoSwipe the lightbox loads. */
+    var pswpModule: PhotoSwipeModuleOption?
 
-    /** A promise the lightbox awaits before opening. */
-    var openPromise: (() -> JsAny)?
+    /** A loader returning the promise the lightbox awaits before opening. */
+    var openPromise: (() -> Promise<JsAny>)?
 
     /** Whether the first slide is preloaded. */
     var preloadFirstSlide: Boolean?
@@ -198,8 +201,8 @@ external interface PhotoSwipeOptions {
     /** Selector of the thumbnail elements. */
     var childSelector: String?
 
-    /** Selector of the thumbnail inside the child, or `false` to disable it. */
-    var thumbSelector: JsAny?
+    /** Selector of the thumbnail inside the child, or [ThumbSelectors.disabled]. */
+    var thumbSelector: ThumbSelector?
 }
 
 /** Builds a [PhotoSwipeOptions] object. */

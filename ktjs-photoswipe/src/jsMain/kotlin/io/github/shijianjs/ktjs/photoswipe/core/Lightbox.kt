@@ -1,6 +1,8 @@
 package io.github.shijianjs.ktjs.photoswipe.core
 
+import io.github.shijianjs.ktjs.photoswipe.slide.Content
 import kotlin.js.JsAny
+import web.mouse.MouseEvent
 
 /**
  * The lightbox layer, upstream `class PhotoSwipeLightbox`.
@@ -27,6 +29,12 @@ external class PhotoSwipeLightbox {
     /** Normalised item data of the slide at [index]. */
     fun getItemData(index: Double): SlideData
 
+    /** Creates a [Content] object from [slideData] without opening the gallery. */
+    fun createContentFromData(slideData: SlideData, index: Double): Content
+
+    /** Loads [itemData] lazily by index. */
+    fun lazyLoadData(itemData: SlideData, index: Double): Content
+
     /** Registers [listener] for the event named [name]. */
     fun on(name: String, listener: (JsAny) -> Unit)
 
@@ -42,6 +50,9 @@ external class PhotoSwipeLightbox {
     /** Runs the filters of [name] over [args] and returns the first argument. */
     fun applyFilters(name: String, vararg args: JsAny): JsAny
 
+    /** Dispatches the event named [name] with optional [details]. */
+    fun dispatch(name: String, details: JsAny?): PhotoSwipeEvent
+
     /**
      * Binds the DOM listeners and reads the gallery items.
      *
@@ -50,8 +61,11 @@ external class PhotoSwipeLightbox {
      */
     fun init()
 
+    /** Handles a click on a thumbnail. */
+    fun onThumbnailsClick(e: MouseEvent)
+
     /** The index of the thumbnail the click event [event] belongs to. */
-    fun getClickedIndex(event: JsAny): Double
+    fun getClickedIndex(event: MouseEvent): Double
 
     /** Loads the core module and opens the gallery at [index]. */
     fun loadAndOpen(index: Double, dataSource: DataSource?, initialPoint: Point?): Boolean

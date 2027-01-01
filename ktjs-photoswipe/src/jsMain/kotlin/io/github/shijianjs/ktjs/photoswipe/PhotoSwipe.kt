@@ -2,10 +2,12 @@ package io.github.shijianjs.ktjs.photoswipe
 
 import io.github.shijianjs.ktjs.photoswipe.core.PhotoSwipeCore
 import io.github.shijianjs.ktjs.photoswipe.core.PhotoSwipeLightbox
+import io.github.shijianjs.ktjs.photoswipe.core.PhotoSwipeModuleOption
 import io.github.shijianjs.ktjs.photoswipe.core.PhotoSwipeOptions
 import kotlin.js.JsAny
 import kotlin.js.JsModule
 import kotlin.js.JsName
+import kotlin.js.Promise
 
 /*
  * Entry points of the `photoswipe` 5 package.
@@ -48,10 +50,11 @@ const val PHOTOSWIPE_STYLESHEET: String = "photoswipe/dist/photoswipe.css"
  * Passing this loader (rather than the class itself) is the form upstream documents for ES modules:
  * a function that resolves the module, so the core is only touched when the lightbox first opens.
  */
-fun photoSwipeModuleLoader(): JsAny = moduleLoader(PhotoSwipeModule.default)
+fun photoSwipeModuleLoader(): PhotoSwipeModuleOption =
+    PhotoSwipeModuleOption(moduleLoader(PhotoSwipeModule.default))
 
 /** Plain `new`-less module hand-off used by [photoSwipeModuleLoader]. */
-private val moduleLoader: (JsAny) -> JsAny = js("(module) => () => Promise.resolve(module)")
+private val moduleLoader: (JsAny) -> () -> Promise<JsAny> = js("(module) => () => Promise.resolve(module)")
 
 /**
  * Creates a core gallery (no thumbnail handling, no DOM binding) with [options].

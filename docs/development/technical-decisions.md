@@ -60,20 +60,21 @@ getting this wrong silently yields `0` items, which is exactly what the first te
 `'dataSource' in dataSource` and falls back to DOM parsing only when the object form is present, and
 `padding` is read as “use the default when undefined”.
 
-## 8. Deliberately loose types
+## 8. Unions are opaque interfaces; remaining loose types
+
+Every upstream union now has an opaque `external interface` plus one factory per member in
+`core/Unions.kt` (following `web.http.BodyInit`): `AnimationDuration`, `ClickAction`, `ThumbSelector`,
+`ZoomLevelOption`, `PhotoSwipeModuleOption`, `PlaceholderSrc`, `StringOrDouble`, `AnimationProps`.
+
+The remaining `JsAny` boundaries are upstream `any` or generic variadics, not shortcuts:
 
 | Member | Kotlin type | Reason |
 | --- | --- | --- |
-| `hideAnimationDuration`, `showAnimationDuration`, `zoomAnimationDuration` | `JsAny?` | upstream is `number \| false` |
-| `imageClickAction`, `bgClickAction`, `tapAction`, `doubleTapAction` | `JsAny?` | upstream is `ActionType \| ActionFn \| false` |
-| `initialZoomLevel`, `secondaryZoomLevel`, `maxZoomLevel` | `JsAny?` | upstream is `number \| "fit" \| "fill" \| function` |
-| `thumbSelector` | `JsAny?` | upstream is `string \| false` |
 | `preload` | `Array<Double>?` | upstream is the tuple `[number, number]`, a plain array in JavaScript |
-| `pswpModule` | `JsAny?` | four acceptable shapes, see decision 5 |
-| `on` / `off` listeners | `(JsAny) -> Unit` | each event has a different augmented payload |
-| `applyFilters` | `vararg JsAny` | upstream is generic over the filter's parameters |
-
-Every row is a boundary of the upstream `any`/union, not a shortcut.
+| `on(name, listener)` / `off(name, listener)` | `(JsAny) -> Unit` | untyped entry point; prefer `on(PhotoSwipeEventKeys.X)` |
+| `applyFilters(name, vararg args)` | `vararg JsAny` | upstream is generic over the filter's parameters; prefer `applyFilter(key)` |
+| `SlideData.content`, `SlideData.extra`, `Content.extra` | `JsAny` | upstream is `Record<string, any>` |
+| `Animations.activeAnimations`, `Animations.stop` | `JsAny` | upstream is `SpringAnimation \| CSSAnimation` union of two classes |
 
 ## 9. `SlideData` keeps the index-signature half explicit
 
@@ -87,11 +88,12 @@ The jsTest suite builds real galleries out of anchors, then reads `getNumItems()
 and a filtered `alt` back. A wrapper that binds the wrong module or drops the constructor shim fails
 those assertions instead of compiling quietly.
 
-## 11. The demo uses inline SVG data URIs
+## 11. The demo uses local copies of the official PhotoSwipe demo photos
 
-The demo has to open a lightbox without touching the network: each slide is a `data:image/svg+xml`
-URI whose width and height are mirrored into `data-pswp-width` / `data-pswp-height`, so
-`getItemData()` parses real dimensions and the Playwright suite never waits on an image request.
+`demo/src/jsMain/resources/gallery/` holds the thumbnails (`img-200.jpg`) and 1000px variants
+(`img-1000.jpg`) of photos 2, 7, 3, 5, 6 from `https://photoswipe.com/getting-started/`. Keeping them
+local means the demo shows real photography, `data-pswp-width` / `data-pswp-height` match the actual
+image dimensions, and the Playwright suite never depends on a CDN.
 
 ## 12. Styles come from the npm package, not from a CDN
 
@@ -110,3 +112,21 @@ local build resolves. Adding `photoswipe` required `gradlew --stop` followed by
 Docusaurus resolves a translated doc by its **doc id**, so
 `i18n/zh-Hans/docusaurus-plugin-content-docs/current/user-guide/api-overview.md` is the only correct
 location for `user-guide/api-overview`; an extra `docs/` segment silently falls back to the English page.
+
+## 15. Event keys and filter keys carry the payload/function types
+
+`PhotoSwipeEventsMap` has 65 events and `PhotoSwipeFiltersMap` has 15 filters, each with a different
+payload or callback signature. Rather than generating 130 nearly identical `onXxx` overloads for both
+`PhotoSwipeCore` and `PhotoSwipeLightbox` (which do not share a Kotlin supertype, see decision 4),
+`PhotoSwipeEventKeys` maps one `data object` per event to its payload type, and
+`PhotoSwipeFilters` maps one key per filter to its exact Kotlin function type. `on(key)` returns a
+`PhotoSwipeEventSubscription` whose `unsubscribe()` removes the *same* wrapper function (a freshly
+wrapped lambda would not match `off`), and `addFilter(key)` returns a `PhotoSwipeFilterHandle` for the
+same reason. Both underlying `on(name, fn)` / `addFilter(name, fn)` overloads remain available.
+
+## 16. `mainClass` themes need caller-supplied CSS
+
+`mainClass` only adds a class to the PhotoSwipe root element; `photoswipe.css` is the sole stylesheet
+shipped by the package and contains no theme variants. Custom themes therefore add their own CSS
+scoped under `.pswp.<mainClass>` (or pass a class already present in the page's stylesheet). The
+wrapper exposes `mainClass: String?` and does not invent extra CSS files.

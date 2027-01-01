@@ -14,8 +14,8 @@ external interface Point {
     /** Vertical coordinate or height. */
     var y: Double
 
-    /** Optional identifier the library attaches when it needs one. */
-    var id: JsAny?
+    /** Optional identifier the library attaches when it needs one, upstream `string | number`. */
+    var id: StringOrDouble?
 }
 
 /** Inner padding of the slide area, upstream `Padding`. */
@@ -33,7 +33,22 @@ external interface Padding {
     var right: Double
 }
 
-/** A rectangle in viewport coordinates, upstream `Bounds`. */
+/** The crop rectangle of a cropped thumbnail, upstream `Bounds.innerRect`. */
+external interface InnerRect {
+    /** Left offset inside the uncropped image. */
+    var x: Double
+
+    /** Top offset inside the uncropped image. */
+    var y: Double
+
+    /** Width of the visible crop. */
+    var w: Double
+
+    /** Height of the visible crop. */
+    var h: Double
+}
+
+/** Thumbnail bounds in viewport coordinates, upstream `Bounds` (`slide/get-thumb-bounds`). */
 external interface Bounds {
     /** Left edge. */
     var x: Double
@@ -41,17 +56,33 @@ external interface Bounds {
     /** Top edge. */
     var y: Double
 
-    /** Width. */
+    /** Width of the uncropped thumbnail. */
     var w: Double
 
-    /** Height. */
-    var h: Double
+    /** Crop rectangle, present only when the thumbnail is cropped. */
+    var innerRect: InnerRect?
 }
 
 /** Builds a [Point]. */
 fun point(x: Double, y: Double): Point = unsafeJso {
     this.x = x
     this.y = y
+}
+
+/** Builds thumbnail [Bounds] with an optional crop rectangle. */
+fun bounds(x: Double, y: Double, w: Double, innerRect: InnerRect? = null): Bounds = unsafeJso {
+    this.x = x
+    this.y = y
+    this.w = w
+    this.innerRect = innerRect
+}
+
+/** Builds an [InnerRect]. */
+fun innerRect(x: Double, y: Double, w: Double, h: Double): InnerRect = unsafeJso {
+    this.x = x
+    this.y = y
+    this.w = w
+    this.h = h
 }
 
 /** Builds an even [Padding]. */
@@ -100,10 +131,21 @@ external interface SlideData {
     /** `title` of the slide. */
     var title: String?
 
-    /** HTML type of a non-image slide, upstream `html` content option. */
+    /** HTML of a non-image slide, upstream `html` content option. */
     var html: String?
 
-    /** Whether this item is the video slide. */
+    /** Explicit content type, upstream `type`; defaults to `"image"` when [src] is set, else `"html"`. */
+    var type: String?
+
+    /**
+     * Custom content object for non-image slides (for example a video), upstream `Record<string, any>`.
+     *
+     * A `contentInit` handler creates it and assigns it to `event.content.data.content` or replaces
+     * the content's element; PhotoSwipe reads it back from the slide data on subsequent loads.
+     */
+    var content: JsAny?
+
+    /** Conventional flag used by custom video slides; upstream reads it through `Record<string, any>`. */
     var isVideo: Boolean?
 }
 
@@ -168,9 +210,6 @@ object ActionTypes {
     /** Show or hide the UI controls. */
     val toggleControls: ActionType get() = ActionType("toggle-controls")
 }
-
-/** A custom click action, upstream `ActionFn`. */
-typealias ActionFn = (Point, JsAny) -> Unit
 
 /** Builds a [SlideData] object. */
 fun slideData(build: SlideData.() -> Unit): SlideData = unsafeJso(build)

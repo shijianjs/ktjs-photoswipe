@@ -18,7 +18,7 @@ The wrapped surface is the whole `photoswipe` 5 package: the `PhotoSwipeLightbox
 | --- | --- | --- |
 | `ktjs-photoswipe` | `io.github.shijianjs:ktjs-photoswipe` | `photoswipe` 5.4.4 (two entry points: `photoswipe` and `photoswipe/lightbox`) |
 
-The package has two sub-path entries, both with a `default` export only; they land in one Kotlin package (`io.github.shijianjs.ktjs.photoswipe`) with a `core` sub-package.
+The package has two sub-path entries, both with a `default` export only; they land in one Kotlin package (`io.github.shijianjs.ktjs.photoswipe`) with sub-packages mirroring the upstream layout (`core`, `ui`, `slide`, `mainScroll`, `gestures`, `keyboard`, `scrollWheel`, `opener`, `util`).
 
 ```mermaid
 flowchart TB
@@ -34,7 +34,7 @@ flowchart TB
 ```
 
 `PhotoSwipeLightbox` is the part a page usually keeps: it owns the thumbnails and reads their sizes,
-then opens the core gallery on click — the demo binds six tiles that way.
+then opens the core gallery on click — the demo binds five official demo photos that way.
 
 ## License
 

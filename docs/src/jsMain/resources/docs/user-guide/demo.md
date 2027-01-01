@@ -7,14 +7,15 @@ title: Demo
 
 The demo lives at [https://shijianjs.github.io/ktjs-photoswipe/demo/](https://shijianjs.github.io/ktjs-photoswipe/demo/).
 
-The demo page mounts six tiles as a real PhotoSwipe gallery: each tile is an `<a>` carrying a
-`data:image/svg+xml` slide (so no image has to be fetched), and clicking one opens the lightbox at
-that index. The “open first slide” button calls `loadAndOpen(0, …)` directly, the status line follows
+The demo page mounts five real photographs from the official PhotoSwipe demo (`photoswipe.com/getting-started`)
+as a real PhotoSwipe gallery: each tile is an `<a>` with a local thumbnail and a `data-pswp-width` /
+`data-pswp-height` matching the local full-size image, and clicking one opens the lightbox at that
+index. The “open first slide” button calls `loadAndOpen(0, …)` directly, the status line follows
 the `change` event, and the language switch also rewrites the lightbox's own button titles.
 
 ```mermaid
 flowchart LR
-  T["6 tiles (&lt;a&gt; + data:image/svg+xml slide)"] -->|"click a tile"| LB["PhotoSwipeLightbox"]
+  T["5 official photo tiles (&lt;a&gt; + local thumbnail)"] -->|"click a tile"| LB["PhotoSwipeLightbox"]
   BTN["Open first slide"] -->|"loadAndOpen(0, …)"| LB
   LB --> GL["lightbox: slide at that index"]
   GL -->|"change event"| ST["status line on the page"]

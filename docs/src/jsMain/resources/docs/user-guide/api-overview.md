@@ -11,7 +11,14 @@ title: API overview
 | --- | --- |
 | `io.github.shijianjs.ktjs.photoswipe` | `PhotoSwipeModule`, `PhotoSwipeLightboxModule`, `createPhotoSwipe`, `createPhotoSwipeLightbox`, `photoSwipeModuleLoader`, `PHOTOSWIPE_STYLESHEET` |
 | `…photoswipe.core` | `PhotoSwipeLightbox`, `PhotoSwipeCore`, `PhotoSwipeBase`, `PhotoSwipeOptions`, `photoSwipeOptions` |
-| `…photoswipe.core` | `SlideData`, `slideData`, `DataSource`, `ElementProvider`, `ActionType`, `ActionTypes`, `ActionFn`, `Point`, `Padding`, `Bounds`, `point`, `padding` |
+| `…photoswipe.core` | `SlideData`, `slideData`, `DataSource`, `ElementProvider`, `ActionType`, `ActionTypes`, `ActionFn`, `Point`, `Padding`, `Bounds`, `InnerRect`, `point`, `padding`, `bounds`, `innerRect` |
+| `…photoswipe.core` | `PhotoSwipeEventKeys`, `PhotoSwipeEvent`, `PhotoSwipeFilters`, `PhotoSwipeFilters.*`, `core/Unions.kt` union factories |
+| `…photoswipe.ui` | `UIElementData`, `uiElementData`, `UIElementMarkup`, `UIElementAppendTos`, `DefaultUIElements`, `UI`, `UIElement` |
+| `…photoswipe.slide` | `Slide`, `Content`, `LoadState`, `ZoomLevel`, `PanBounds`, `Placeholder`, `ContentLoader` |
+| `…photoswipe.mainScroll` | `MainScroll`, `ItemHolder`, `itemHolder` |
+| `…photoswipe.gestures` | `Gestures`, `DragHandler`, `ZoomHandler`, `TapHandler` |
+| `…photoswipe.keyboard` / `scrollWheel` / `opener` | `Keyboard`, `ScrollWheel`, `Opener` |
+| `…photoswipe.util` | `Animations`, `CSSAnimation`, `SpringAnimation`, `cssAnimationProps`, `springAnimationProps` |
 
 ```mermaid
 flowchart LR
@@ -38,15 +45,30 @@ flowchart LR
 - Options are an `unsafeJso` builder: an unset field stays absent, which matters because upstream
   distinguishes “absent” from an explicit `null` for `dataSource` and `padding`.
 
-## What is deliberately typed loosely
+## Typed events and filters
+
+`on(PhotoSwipeEventKeys.Change) { ... }` and `addFilter(PhotoSwipeFilters.itemData) { data, index -> ... }`
+check the payload and callback types at compile time; both work on `PhotoSwipeLightbox` and
+`PhotoSwipeCore`. The returned subscription / handle unsubscribes the exact registered function:
+
+```kotlin
+lightbox.on(PhotoSwipeEventKeys.UiElementCreate) { event ->
+    println(event.data.name)
+}.unsubscribe()
+
+val handle = lightbox.addFilter(PhotoSwipeFilters.numItems) { count, _ -> count * 2 }
+lightbox.removeFilter(handle)
+```
+
+For custom UI elements, listen to `PhotoSwipeEventKeys.UiRegister` on the core gallery and call
+`pswp.ui?.registerElement(uiElementData { name = "myButton"; onClick = UIElementClickMethods.close })`.
+
+## Remaining `JsAny` boundaries
 
 | Member | Kotlin type | Why |
 | --- | --- | --- |
-| `hideAnimationDuration` / `showAnimationDuration` / `zoomAnimationDuration` | `JsAny?` | upstream is `number \| false` |
-| `imageClickAction` / `bgClickAction` / `tapAction` / `doubleTapAction` | `JsAny?` | upstream is `ActionType \| ActionFn \| false` |
-| `initialZoomLevel` / `secondaryZoomLevel` / `maxZoomLevel` | `JsAny?` | upstream is `number \| "fit" \| "fill" \| function` |
-| `thumbSelector` | `JsAny?` | upstream is `string \| false` |
-| `pswpModule` | `JsAny?` | upstream accepts a class, a module object, a promise or a loader |
-| event listeners (`on(name, listener)`) | `(JsAny) -> Unit` | every event carries a different augmented payload |
+| `preload` | `Array<Double>?` | upstream tuple `[number, number]`, a plain array in JavaScript |
+| `on(name, listener)` / `applyFilters(name, vararg args)` | `(JsAny) -> Unit` / `vararg JsAny` | untyped entry points; prefer the typed key overloads |
+| `SlideData.content`, `SlideData.extra`, `Content.extra` | `JsAny` | upstream `Record<string, any>` (custom content such as video) |
 
 Each of these is recorded in `docs/development/technical-decisions.md`.
